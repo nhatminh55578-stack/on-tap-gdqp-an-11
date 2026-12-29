@@ -62,7 +62,7 @@ function render(){
  $('progress').max=ids.length;$('progress').value=done;
  $('prev').disabled=position===0;$('next').disabled=position===ids.length-1;
  $('grid').replaceChildren();
- ids.forEach((i,p)=>{const b=document.createElement('button');b.textContent=(p+1);b.title='Bài '+questions[i].section+', câu '+questions[i].number;
+ ids.forEach((i,p)=>{const b=document.createElement('button');b.textContent=selected==='all'?(p+1):questions[i].number;b.title='Bài '+questions[i].section+', câu '+questions[i].number;
   if(answers.has(i))b.classList.add(answers.get(i)===questions[i].key?'right':'miss');
   if(p===position)b.classList.add('active');b.onclick=()=>{position=p;render()};$('grid').append(b)});
 }
